@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Robôs IA — IMPACTO | Sabrina Nunes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #000000;
+      --white: #FFFFFF;
+      --off-white: #F2F2F2;
+      --grey: #888888;
+      --border: #1E1E1E;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ── HEADER ── */
+    header {
+      padding: 56px 0 48px;
+      border-bottom: 1px solid var(--border);
+      animation: fadeDown 0.55s ease both;
+    }
+
+    .logo-block { margin-bottom: 36px; }
+
+    .logo-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(52px, 11vw, 96px);
+      letter-spacing: -0.02em;
+      line-height: 0.9;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .logo-sub {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      font-size: clamp(11px, 1.8vw, 13px);
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-top: 8px;
+    }
+
+    .header-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .header-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: clamp(20px, 3.5vw, 28px);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--off-white);
+      line-height: 1.2;
+    }
+
+    .header-count {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--grey);
+      border: 1px solid var(--border);
+      padding: 6px 16px;
+      white-space: nowrap;
+    }
+
+    /* ── GRID ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      margin-top: 48px;
+      animation: fadeUp 0.5s ease 0.2s both;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--black);
+      padding: 30px 26px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.16s ease;
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--white);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+    }
+
+    .card:hover { background: #080808; }
+    .card:hover::after { transform: scaleX(1); }
+
+    .card-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--grey);
+      text-transform: uppercase;
+    }
+
+    .card-icon {
+      font-size: 24px;
+      line-height: 1;
+      margin: 2px 0 4px;
+    }
+
+    .card-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(17px, 2.2vw, 21px);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--white);
+      line-height: 1.15;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--grey);
+      font-weight: 300;
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .card-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-cta span {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--white);
+      transition: letter-spacing 0.2s ease;
+    }
+
+    .card:hover .card-cta span { letter-spacing: 0.3em; }
+
+    .card-arrow {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--white);
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .card:hover .card-arrow {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--white);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border: 1px solid var(--border);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 60px;
+      animation: fadeUp 0.5s ease 0.35s both;
+    }
+
+    footer p {
+      font-size: 12px;
+      color: var(--grey);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+    }
+
+    footer .brand {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 540px) {
+      .header-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="logo-block">
+      <div class="logo-name">IMPACTO</div>
+      <div class="logo-sub">Sabrina Nunes</div>
+    </div>
+    <div class="header-bottom">
+      <div class="header-title">Robôs de<br>Inteligência Artificial</div>
+      <div class="header-count">09 Ferramentas</div>
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <a class="card" href="https://chatgpt.com/g/g-68e59aa30e988191b2dce499ea16587b-robo-de-narrativa-para-black-friday-impacto" target="_blank" rel="noopener">
+      <div class="card-num">01</div>
+      <div class="card-icon">🛍️</div>
+      <div class="card-title">Robô Black Friday</div>
+      <div class="card-desc">Cria narrativas de alto impacto para suas campanhas de Black Friday e maximiza conversões.</div>
+      <div class="card-cta"><span>Acessar</span><div class="card-arrow">→</div></div>
+    </a>
+
+    <a class="card" href="https://chatgpt.com/g/g-67e338f3edc081918e3196e05ce4c99a-robo-da-motivacao" target="_blank" rel="noopener">
+      <div class="card-num">02</div>
+      <div class="card-icon">💛</div>
+      <div class="card-title">Robô Sabrilha</div>
+      <div class="card-desc">Seu assistente de motivação para manter foco, energia e mentalidade vencedora no dia a dia.</div>
+      <div class="card-cta"><span>Acessar</span><div class="card-arrow">→</div></div>
+    </a>
+
+    <a class="card" href="https://chatgpt.com/g/g-67e2a89bb2d48191890e2282eac8a063-criador-de-reels" target="_blank" rel="noopener">
+      <div class="card-num">03</div>
+      <div class="card-icon">🎬</div>
+      <div class="card-title">Criador de Reels</div>
+      <div class="card-desc">Gera roteiros e ideias criativas para reels prontos para gravar e publicar nas redes sociais.</div>
+      <div class="card-cta"><span>Acessar</span><div class="card-arrow">→</div></div>
+    </a>
+
+    <a class="card" href="https://chatgpt.com/g/g-67e2a62b868081919fdfe7f5e21d6389-boss-sabrina-nunes" target="_blank" rel="noopener">
+      <div class="card-num">04</div>
+      <div class="card-icon">👑</div>
+      <div class="card-title">Robô Sabrina Nunes</div>
+      <div class="card-desc">Assistente personalizado com a metodologia e o estilo Boss Sabrina Nunes para o seu negócio.</div>
+      <div class="card-cta"><span>Acessar</span><div class="card-arrow">→</div></div>
+    </a>
+
+    <a class="card" href="https://chatgpt.com/g/g-679d095f38408191a40ea96bf6306bc1-assistente-de-e-commerce-de-ia" target="_blank" rel="noopener">
+      <div class="card-num">05</div>
+      <div class="card-icon">🛒</div>
+      <div class="card-title">Assistente de eCommerce</div>
+      <div class="card-desc">Otimiza descrições de produto, estratégias de venda e operações da sua loja virtual com IA.</div>
+      <div class="card-cta"><span>Acessar</span><div class="card-arrow">→</div></div>
+    </a>
+
+    <a class="card" href="https://chatgpt.com/g/g-67bc7541b60481918792019ee46cd18e-assistente-de-midias-sociais-social-midia" target="_blank" rel="noopener">
+      <div class="card-num">06</div>
+      <div class="card-icon">📱</div>
+      <div class="card-title">Assistente de Mídias Sociais</div>
+      <div class="card-desc">Planeja, cria e organiza conteúdos estratégicos para todas as suas redes sociais.</div>
+      <div class="card-cta"><span>Acessar</span><div class="card-arrow">→</div></div>
+    </a>
+
+    <a class="card" href="https://chatgpt.com/g/g-67bc71f099188191b1337c24afb64829-assistente-de-criacao-de-branding" target="_blank" rel="noopener">
+      <div class="card-num">07</div>
+      <div class="card-icon">🎨</div>
+      <div class="card-title">Branding & Posicionamento</div>
+      <div class="card-desc">Desenvolve sua identidade de marca, posicionamento e linguagem com clareza e consistência.</div>
+      <div class="card-cta"><span>Acessar</span><div class="card-arrow">→</div></div>
+    </a>
+
+    <a class="card" href="https://chatgpt.com/g/g-6819143772d081918e13db84407de39b-o-alquimista-colecoes-e-narrativa" target="_blank" rel="noopener">
+      <div class="card-num">08</div>
+      <div class="card-icon">✨</div>
+      <div class="card-title">Criador de Coleção</div>
+      <div class="card-desc">O Alquimista: transforma ideias em coleções completas com narrativa, nomes e conceitos únicos.</div>
+      <div class="card-cta"><span>Acessar</span><div class="card-arrow">→</div></div>
+    </a>
+
+    <a class="card" href="https://chatgpt.com/g/g-6978bf4fb5248191a76a96e8ef09221a-scriptor" target="_blank" rel="noopener">
+      <div class="card-num">09</div>
+      <div class="card-icon">📝</div>
+      <div class="card-title">Scripts para Venda Online</div>
+      <div class="card-desc">Cria scripts persuasivos e irresistíveis para lives, stories, vídeos e vendas diretas online.</div>
+      <div class="card-cta"><span>Acessar</span><div class="card-arrow">→</div></div>
+    </a>
+
+  </div>
+
+  <footer>
+    <p>Ferramentas exclusivas para transformar o seu negócio com IA</p>
+    <div class="brand">IMPACTO — Sabrina Nunes</div>
+  </footer>
+
+</div>
+</body>
+</html>
